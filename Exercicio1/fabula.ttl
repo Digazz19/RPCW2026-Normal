@@ -1,0 +1,217 @@
+@prefix : <http://www.di.uminho.pt/rpcw2026/fabula#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ─────────────────────────────────────────────
+# Classes
+# ─────────────────────────────────────────────
+
+:Personagem a owl:Class ;
+    rdfs:label "Personagem" ;
+    rdfs:comment "Entidade que participa na história." .
+
+:Animal a owl:Class ;
+    rdfs:subClassOf :Personagem ;
+    rdfs:label "Animal" ;
+    rdfs:comment "Animal que é personagem da fábula." .
+
+:Ave a owl:Class ;
+    rdfs:subClassOf :Animal ;
+    rdfs:label "Ave" .
+
+:Mamifero a owl:Class ;
+    rdfs:subClassOf :Animal ;
+    rdfs:label "Mamífero" .
+
+:Objeto a owl:Class ;
+    rdfs:label "Objeto" ;
+    rdfs:comment "Objeto físico presente na história." .
+
+:Comida a owl:Class ;
+    rdfs:subClassOf :Objeto ;
+    rdfs:label "Comida" .
+
+:Localizacao a owl:Class ;
+    rdfs:label "Localização" ;
+    rdfs:comment "Local onde se passa a ação ou onde estão os elementos." .
+
+:Caracteristica a owl:Class ;
+    rdfs:label "Característica" ;
+    rdfs:comment "Traço de personalidade ou característica física de uma personagem." .
+
+:Sentimento a owl:Class ;
+    rdfs:label "Sentimento" ;
+    rdfs:comment "Estado emocional de uma personagem num dado momento." .
+
+:Acao a owl:Class ;
+    rdfs:label "Ação" ;
+    rdfs:comment "Interação ou evento que ocorre entre personagens ou com objetos." .
+
+
+# ─────────────────────────────────────────────
+# Data Properties
+# ─────────────────────────────────────────────
+
+:nome a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "nome" .
+
+:descricao a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "descrição" .
+
+:corPlumagem a owl:DatatypeProperty ;
+    rdfs:domain :Ave ;
+    rdfs:range xsd:string ;
+    rdfs:label "cor da plumagem" .
+
+
+# ─────────────────────────────────────────────
+# Object Properties
+# ─────────────────────────────────────────────
+
+:possui a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Objeto ;
+    rdfs:label "possui" ;
+    rdfs:comment "Uma personagem possui um objeto." .
+
+:perdeu a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Objeto ;
+    rdfs:label "perdeu" ;
+    rdfs:comment "Uma personagem perdeu um objeto." .
+
+:apanhou a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Objeto ;
+    rdfs:label "apanhou" ;
+    rdfs:comment "Uma personagem apanhou um objeto." .
+
+:estaEm a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Localizacao ;
+    rdfs:label "está em" ;
+    rdfs:comment "Uma entidade encontra-se numa localização." .
+
+:temCaracteristica a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Caracteristica ;
+    rdfs:label "tem característica" .
+
+:temSentimento a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Sentimento ;
+    rdfs:label "tem sentimento" .
+
+:enganou a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Personagem ;
+    rdfs:label "enganou" ;
+    rdfs:comment "Uma personagem enganou outra." .
+
+:elogiou a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Personagem ;
+    rdfs:label "elogiou" .
+
+:interagiuCom a owl:ObjectProperty ;
+    rdfs:domain :Personagem ;
+    rdfs:range :Personagem ;
+    rdfs:label "interagiu com" ;
+    owl:symmetricProperty true .
+
+
+# ─────────────────────────────────────────────
+# Indivíduos — Personagens
+# ─────────────────────────────────────────────
+
+:Corvo a owl:NamedIndividual, :Ave ;
+    :nome "Corvo" ;
+:descricao "Corvo empoleirado numa árvore a segurar um queijo no bico." ;
+    :corPlumagem "negra e brilhante" ;
+    :possui :Queijo ;
+    :estaEm :RamoArvore ;
+    :temCaracteristica :Vaidade ;
+    :temSentimento :Vergonha ;
+    :temSentimento :Confusao ;
+    :perdeu :Queijo ;
+    :interagiuCom :Raposa .
+
+:Raposa a owl:NamedIndividual, :Mamifero ;
+    :nome "Raposa" ;
+:descricao "Raposa astuta que usa elogios para enganar o Corvo e ficar com o queijo." ;
+    :temCaracteristica :Astucia ;
+    :temSentimento :Satisfacao ;
+    :apanhou :Queijo ;
+    :estaEm :BaseArvore ;
+    :enganou :Corvo ;
+    :elogiou :Corvo ;
+    :interagiuCom :Corvo .
+
+
+# ─────────────────────────────────────────────
+# Indivíduos — Objetos
+# ─────────────────────────────────────────────
+
+:Queijo a owl:NamedIndividual, :Comida ;
+    :nome "Queijo" ;
+    :descricao "Queijo apetitoso que o Corvo segurava no bico." .
+
+
+# ─────────────────────────────────────────────
+# Indivíduos — Localizações
+# ─────────────────────────────────────────────
+
+:AltaArvore a owl:NamedIndividual, :Localizacao ;
+    :nome "Alta Árvore" ;
+    :descricao "Árvore alta no bosque onde o Corvo estava empoleirado." .
+
+:RamoArvore a owl:NamedIndividual, :Localizacao ;
+    :nome "Ramo da Árvore" ;
+    :descricao "Ramo alto onde o Corvo estava pousado." ;
+    :estaEm :AltaArvore .
+
+:BaseArvore a owl:NamedIndividual, :Localizacao ;
+    :nome "Base da Árvore" ;
+    :descricao "Base da árvore onde a Raposa se aproximou." ;
+    :estaEm :AltaArvore .
+
+:Bosque a owl:NamedIndividual, :Localizacao ;
+    :nome "Bosque" ;
+    :descricao "Bosque onde se passa a história." .
+
+
+# ─────────────────────────────────────────────
+# Indivíduos — Características
+# ─────────────────────────────────────────────
+
+:Vaidade a owl:NamedIndividual, :Caracteristica ;
+    :nome "Vaidade" ;
+    :descricao "Tendência para se sentir excessivamente orgulhoso dos próprios atributos." .
+
+:Astucia a owl:NamedIndividual, :Caracteristica ;
+    :nome "Astúcia" ;
+    :descricao "Capacidade de agir de forma inteligente e manhosa para atingir um objetivo." .
+
+
+# ─────────────────────────────────────────────
+# Indivíduos — Sentimentos
+# ─────────────────────────────────────────────
+
+:Vergonha a owl:NamedIndividual, :Sentimento ;
+    :nome "Vergonha" ;
+    :descricao "Sentimento do Corvo após ser enganado." .
+
+:Confusao a owl:NamedIndividual, :Sentimento ;
+    :nome "Confusão" ;
+    :descricao "Estado de desorientação sentido pelo Corvo." .
+
+:Satisfacao a owl:NamedIndividual, :Sentimento ;
+    :nome "Satisfação" ;
+    :descricao "Sentimento da Raposa após obter o queijo com sucesso." .

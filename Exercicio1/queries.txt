@@ -1,0 +1,69 @@
+PREFIX : <http://www.di.uminho.pt/rpcw2026/fabula#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query 1: Quais são as personagens presentes na história e a que espécie
+#          animal pertencem?
+# ─────────────────────────────────────────────────────────────────────────────
+
+SELECT ?nome ?tipo
+WHERE {
+    ?personagem a ?tipo .
+    ?tipo rdfs:subClassOf* :Animal .
+    ?personagem :nome ?nome .
+    FILTER(?tipo != :Animal)
+}
+ORDER BY ?nome
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query 2: Que objeto possuía o Corvo no início da história e onde ele
+#          estava localizado?
+# ─────────────────────────────────────────────────────────────────────────────
+
+SELECT ?nomeObjeto ?nomeLocalizacao
+WHERE {
+    :Corvo :possui ?objeto .
+    ?objeto :nome ?nomeObjeto .
+    :Corvo :estaEm ?loc .
+    ?loc :nome ?nomeLocalizacao .
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query 3: Quais são as características ou sentimentos associados à
+#          personagem "Raposa"?
+# ─────────────────────────────────────────────────────────────────────────────
+
+SELECT ?tipo ?nome
+WHERE {
+    {
+        :Raposa :temCaracteristica ?c .
+        ?c :nome ?nome .
+        BIND("Característica" AS ?tipo)
+    }
+    UNION
+    {
+        :Raposa :temSentimento ?s .
+        ?s :nome ?nome .
+        BIND("Sentimento" AS ?tipo)
+    }
+}
+ORDER BY ?tipo ?nome
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query 4: Que personagem enganou o Corvo? (Recupera a relação de interação
+#          criada entre os dois indivíduos)
+# ─────────────────────────────────────────────────────────────────────────────
+
+SELECT ?nomeEnganador ?relacao ?nomeEnganado
+WHERE {
+    ?enganador :enganou ?enganado .
+    ?enganador :nome ?nomeEnganador .
+    ?enganado :nome ?nomeEnganado .
+    BIND("enganou" AS ?relacao)
+}

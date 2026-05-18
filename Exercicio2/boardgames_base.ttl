@@ -1,0 +1,128 @@
+@prefix : <http://www.di.uminho.pt/rpcw2026/PG55936#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ─────────────────────────────────────────────
+# Classes
+# ─────────────────────────────────────────────
+
+:Jogo a owl:Class ;
+    rdfs:label "Jogo" ;
+    rdfs:comment "Um jogo de tabuleiro." .
+
+:Autor a owl:Class ;
+    rdfs:label "Autor" ;
+    rdfs:comment "Criador/autor de um jogo de tabuleiro." .
+
+:Editora a owl:Class ;
+    rdfs:label "Editora" ;
+    rdfs:comment "Empresa editora/distribuidora de jogos de tabuleiro." .
+
+:Mecanica a owl:Class ;
+    rdfs:label "Mecânica" ;
+    rdfs:comment "Mecânica de jogabilidade utilizada num jogo." .
+
+:Premio a owl:Class ;
+    rdfs:label "Prémio" ;
+    rdfs:comment "Prémio ou distinção recebida por um jogo." .
+
+
+# ─────────────────────────────────────────────
+# Data Properties
+# ─────────────────────────────────────────────
+
+:jogoId a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:string ;
+    rdfs:label "jogoId" .
+
+:nome a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "nome" .
+
+:categoria a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:string ;
+    rdfs:label "categoria" .
+
+:minJogadores a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:integer ;
+    rdfs:label "minJogadores" .
+
+:maxJogadores a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:integer ;
+    rdfs:label "maxJogadores" .
+
+:tempoJogoMinutos a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:integer ;
+    rdfs:label "tempoJogoMinutos" .
+
+:descricaoEN a owl:DatatypeProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range xsd:string ;
+    rdfs:label "descricaoEN" .
+
+:autorId a owl:DatatypeProperty ;
+    rdfs:domain :Autor ;
+    rdfs:range xsd:string ;
+    rdfs:label "autorId" .
+
+:editoraId a owl:DatatypeProperty ;
+    rdfs:domain :Editora ;
+    rdfs:range xsd:string ;
+    rdfs:label "editoraId" .
+
+:pais a owl:DatatypeProperty ;
+    rdfs:domain :Editora ;
+    rdfs:range xsd:string ;
+    rdfs:label "país" .
+
+:mecanicaId a owl:DatatypeProperty ;
+    rdfs:domain :Mecanica ;
+    rdfs:range xsd:string ;
+    rdfs:label "mecanicaId" .
+
+:premioId a owl:DatatypeProperty ;
+    rdfs:domain :Premio ;
+    rdfs:range xsd:string ;
+    rdfs:label "premioId" .
+
+:anoPremio a owl:DatatypeProperty ;
+    rdfs:domain :Premio ;
+    rdfs:range xsd:integer ;
+    rdfs:label "anoPremio" .
+
+
+# ─────────────────────────────────────────────
+# Object Properties
+# ─────────────────────────────────────────────
+
+:criadoPor a owl:ObjectProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range :Autor ;
+    rdfs:label "criadoPor" ;
+    rdfs:comment "Relaciona um jogo com o seu autor." .
+
+:publica a owl:ObjectProperty ;
+    rdfs:domain :Editora ;
+    rdfs:range :Jogo ;
+    rdfs:label "publica" ;
+    rdfs:comment "Relaciona uma editora com os jogos que publica." .
+
+:usadaEm a owl:ObjectProperty ;
+    rdfs:domain :Mecanica ;
+    rdfs:range :Jogo ;
+    rdfs:label "usadaEm" ;
+    rdfs:comment "Relaciona uma mecânica com os jogos em que é usada." .
+
+:ganhouPremio a owl:ObjectProperty ;
+    rdfs:domain :Jogo ;
+    rdfs:range :Premio ;
+    rdfs:label "ganhouPremio" ;
+    rdfs:comment "Relaciona um jogo com os prémios que ganhou." .

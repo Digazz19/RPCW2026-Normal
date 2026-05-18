@@ -1,0 +1,227 @@
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# QUERIES SIMPLES
+# ═════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query S1: Quais são os jogos criados por um determinado autor (ex: "Klaus Teuber")?
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeJogo
+WHERE {
+    ?designer a :Designer ;
+              :name "Klaus Teuber" .
+    ?jogo :designedBy ?designer ;
+          :name ?nomeJogo .
+}
+ORDER BY ?nomeJogo
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query S2: Quais os prémios ganhos por um determinado jogo (ex: "Catan")?
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeJogo ?nomePremio ?ano
+WHERE {
+    ?jogo a :Game ;
+          :name "Catan" ;
+          :name ?nomeJogo ;
+          :wonAward ?award .
+    ?award :name ?nomePremio ;
+           :awardYear ?ano .
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query S3: Que jogos pertencem à categoria Family?
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeJogo
+WHERE {
+    ?jogo a :Game ;
+          :category "Family" ;
+          :name ?nomeJogo .
+}
+ORDER BY ?nomeJogo
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query S4: Que jogos demoram mais de 60 minutos a jogar?
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeJogo ?tempo
+WHERE {
+    ?jogo a :Game ;
+          :name ?nomeJogo ;
+          :playingTimeMinutes ?tempo .
+    FILTER(?tempo > 60)
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query S5: Em que jogos entra a mecânica "Dice Rolling"?
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeJogo
+WHERE {
+    ?mecanica a :Mechanic ;
+              :name "Dice Rolling" ;
+              :usedInGame ?jogo .
+    ?jogo :name ?nomeJogo .
+}
+ORDER BY ?nomeJogo
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# QUERIES DE DISTRIBUIÇÃO
+# ═════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query D1: Distribuição de jogos por editora (descendente por nº de jogos)
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?nomeEditora (COUNT(?jogo) AS ?numJogos)
+WHERE {
+    ?editora a :Publisher ;
+             :name ?nomeEditora ;
+             :publishes ?jogo .
+}
+GROUP BY ?nomeEditora
+ORDER BY DESC(?numJogos)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query D2: Distribuição de jogos por categoria
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?categoria (COUNT(?jogo) AS ?numJogos)
+WHERE {
+    ?jogo a :Game ;
+          :category ?categoria .
+}
+GROUP BY ?categoria
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query D3: Jogos com mais de 3 mecânicas (id, nome e lista de mecânicas)
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT ?idJogo ?nomeJogo (GROUP_CONCAT(?nomeMecanica; separator=", ") AS ?mecanicas)
+WHERE {
+    ?jogo a :Game ;
+          :gameId ?idJogo ;
+          :name ?nomeJogo .
+    ?mecanica a :Mechanic ;
+              :name ?nomeMecanica ;
+              :usedInGame ?jogo .
+}
+GROUP BY ?idJogo ?nomeJogo
+HAVING (COUNT(?mecanica) > 3)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query D4: Jogos da categoria Family — nomes, autores e mecânicas (sem repetições)
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+SELECT DISTINCT ?nomeJogo ?nomeAutor ?nomeMecanica
+WHERE {
+    ?jogo a :Game ;
+          :category "Family" ;
+          :name ?nomeJogo ;
+          :designedBy ?designer .
+    ?designer :name ?nomeAutor .
+    ?mecanica a :Mechanic ;
+              :name ?nomeMecanica ;
+              :usedInGame ?jogo .
+}
+ORDER BY ?nomeJogo ?nomeAutor ?nomeMecanica
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# INFERÊNCIA — CONSTRUCT e INSERT
+# ═════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query I1a: CONSTRUCT — calcular triplos isPublishedBy
+#            (relação direta jogo → editora, inverso de :publishes)
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+CONSTRUCT {
+    ?jogo :isPublishedBy ?editora .
+}
+WHERE {
+    ?editora a :Publisher ;
+             :publishes ?jogo .
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query I1b: INSERT — acrescentar triplos isPublishedBy à ontologia
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+INSERT {
+    ?jogo :isPublishedBy ?editora .
+}
+WHERE {
+    ?editora a :Publisher ;
+             :publishes ?jogo .
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query I2a: CONSTRUCT — calcular triplos hasMechanic
+#            (relação direta jogo → mecânica, inverso de :usedInGame)
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+CONSTRUCT {
+    ?jogo :hasMechanic ?mecanica .
+}
+WHERE {
+    ?mecanica a :Mechanic ;
+              :usedInGame ?jogo .
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Query I2b: INSERT — acrescentar triplos hasMechanic à ontologia
+# ─────────────────────────────────────────────────────────────────────────────
+
+PREFIX : <http://www.di.uminho.pt/rpcw2026/PG55936#>
+
+INSERT {
+    ?jogo :hasMechanic ?mecanica .
+}
+WHERE {
+    ?mecanica a :Mechanic ;
+              :usedInGame ?jogo .
+}
